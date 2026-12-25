@@ -32,7 +32,7 @@ function cmsBackgroundCSS(t) {
     const selected = cmsPublicBackgrounds.find(x => x.id === bg.imageId);
     const url = cmsSafeImageURL(selected?.image);
     if (url) {
-      const safe = url.replace(/["'<>\\s()]/g,
+      const safe = url.replace(/["'<>\\\s()]/g,
         ch => "%" + ch.charCodeAt(0).toString(16).padStart(2, "0"));
       return `background-image:url('${safe}');background-size:cover;background-position:center;`;
     }
@@ -101,7 +101,6 @@ async function cmsHydratePublicContent() {
         colorA: cmsSafeColor(palette[0],predefined[0]),
         colorB: cmsSafeColor(palette[1],predefined[1]),
         shortDescription: String(t.message || ""),
-        bio: String(t.bio || ""),
         links: Object.fromEntries(Object.entries(t.links || {})
           .map(([k,v]) => [k,cmsSafeURL(v)])),
         birthday: t.birthday || "",
