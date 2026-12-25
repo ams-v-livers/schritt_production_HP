@@ -196,16 +196,18 @@ function renderHeroPickup() {
   if(name) {
 
     name.textContent =
-      talent.name;
+      (talent.cmsManaged && HERO_PICKUP.displayName) ? HERO_PICKUP.displayName : talent.name;
 
   }
 
 
   if(reading) {
+    reading.textContent = talent.reading;
+  }
 
-    reading.textContent =
-      talent.reading;
-
+  const pickupMessage = document.getElementById("heroPickupMessage");
+  if (pickupMessage) {
+    pickupMessage.textContent = talent.cmsManaged ? (HERO_PICKUP.message || "") : "";
   }
 
 
