@@ -6,5 +6,5 @@ window.CMS_CONFIG = {
   publishableKey: "sb_publishable_bygUZLgDWig_KheUgZKiSQ_A229_q-z",
   // For the public HP, turn this on ONLY after the initial ADMIN save succeeds.
   // The ADMIN connection does not require this flag.
-  active: false
+  active: true
 };
