@@ -31,7 +31,11 @@ function cmsBackgroundCSS(t) {
   if (bg.mode === "image") {
     const selected = cmsPublicBackgrounds.find(x => x.id === bg.imageId);
     const url = cmsSafeImageURL(selected?.image);
-    if (url) return `background-image:url("${url.replaceAll('"', '%22')}");background-size:cover;background-position:center;`;
+    if (url) {
+      const safe = url.replace(/["'<>\\s()]/g,
+        ch => "%" + ch.charCodeAt(0).toString(16).padStart(2, "0"));
+      return `background-image:url('${safe}');background-size:cover;background-position:center;`;
+    }
   }
   let colors = [t.colorA || "#ff9700", t.colorB || "#ffc36e"];
   if (bg.mode === "custom") colors = [bg.main, bg.sub];
