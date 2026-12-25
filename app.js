@@ -219,7 +219,7 @@ function renderHeroPickup() {
         .map(
           platform => `
             <span>
-              ${platform}
+              ${cmsEscapeHtml(platform)}
             </span>
           `
         )
@@ -327,7 +327,7 @@ function createTalentCard(talent) {
       .map(
         platform => `
           <span class="talent-platform">
-            ${platform}
+            ${cmsEscapeHtml(platform)}
           </span>
         `
       )
@@ -345,7 +345,7 @@ function createTalentCard(talent) {
 
     <article
       class="talent-card"
-      data-talent-id="${talent.id}"
+      data-talent-id="${cmsEscapeHtml(talent.id)}"
     >
 
       <div
@@ -367,15 +367,15 @@ function createTalentCard(talent) {
       <div class="talent-body">
 
         <h3>
-          ${talent.name}
+          ${cmsEscapeHtml(talent.name)}
         </h3>
 
         <small>
-          ${talent.reading}
+          ${cmsEscapeHtml(talent.reading)}
         </small>
 
         <p>
-          ${talent.shortDescription}
+          ${cmsEscapeHtml(talent.shortDescription)}
         </p>
 
         <div class="talent-platform-list">
@@ -411,24 +411,24 @@ function createNewsCard(news) {
   return `
 
     <a
-      href="${news.url}"
+      href="${cmsEscapeHtml(news.url)}"
       class="news-card"
     >
 
       <div class="news-meta">
 
         <span>
-          ${news.date}
+          ${cmsEscapeHtml(news.date)}
         </span>
 
         <strong>
-          ${news.category}
+          ${cmsEscapeHtml(news.category)}
         </strong>
 
       </div>
 
       <h3>
-        ${news.title}
+        ${cmsEscapeHtml(news.title)}
       </h3>
 
       <small>
@@ -462,8 +462,8 @@ function createEventCard(event) {
         <div class="event-thumbnail">
 
           <img
-            src="${event.image}"
-            alt="${event.title}"
+            src="${cmsEscapeHtml(event.image)}"
+            alt="${cmsEscapeHtml(event.title)}"
             loading="lazy"
           >
 
@@ -499,25 +499,25 @@ function createEventCard(event) {
           <div class="event-meta">
 
             <span class="event-platform">
-              ${event.platform}
+              ${cmsEscapeHtml(event.platform)}
             </span>
 
             <span class="event-status">
-              ${event.status}
+              ${cmsEscapeHtml(event.status)}
             </span>
 
           </div>
 
           <h3>
-            ${event.title}
+            ${cmsEscapeHtml(event.title)}
           </h3>
 
           <p>
-            ${event.description}
+            ${cmsEscapeHtml(event.description)}
           </p>
 
           <a
-            href="${event.url}"
+            href="${cmsEscapeHtml(event.url)}"
             class="inline-symbol-link"
           >
             MORE
