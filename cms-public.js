@@ -58,8 +58,8 @@ function cmsLegacyOrNewId(value) {
 
 async function cmsHydratePublicContent() {
   const cfg = window.CMS_CONFIG || {};
-  if (!/^https:\/\/[^/]+\.supabase\.co\/?$/.test(cfg.url || "") || !cfg.publishableKey)
-    return false;
+  if (!/^https:\/\/[^/]+\.supabase\.co\/?$/.test(cfg.url || "") ||
+      !cfg.publishableKey || cfg.active !== true) return false;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 4500);
   try {
@@ -71,7 +71,9 @@ async function cmsHydratePublicContent() {
     });
     if (!response.ok) throw new Error("CMS API HTTP " + response.status);
     const rows = await response.json();
-    if (!Array.isArray(rows) || !rows[0]?.content) return false;
+    if (!Array.isArray(rows) || !rows[0]?.content) {
+      throw new Error("CMSの公開データがまだありません");
+    }
     const c = rows[0].content;
     if (!Array.isArray(c.talents) || !Array.isArray(c.news) || !Array.isArray(c.events))
       throw new Error("CMS snapshot format invalid");
@@ -112,7 +114,7 @@ async function cmsHydratePublicContent() {
     }));
     EVENTS = c.events.map(e => ({
       id: e.id, platform: e.platform || (e.type === "office" ? "OFFICE" : ""),
-      date: String(e.startDate || "").replaceAll("-", ".") || "2026.01.01",
+      date: String(e.startDate || "").replaceAll("-", "."),
       status: String(e.status || "開催予定"),
       title: String(e.title || ""), description: String(e.description || ""),
       image: cmsSafeImageURL(e.image), url: cmsSafeURL(e.url)
@@ -124,7 +126,9 @@ async function cmsHydratePublicContent() {
         label: "MONTHLY PICK UP",
         liveUrl: cmsSafeURL(c.topLiver.liveUrl),
         showProfileButton: true,
-        showLiveButton: Boolean(c.topLiver.liveUrl)
+        showLiveButton: Boolean(c.topLiver.liveUrl),
+        displayName: String(c.topLiver.displayName || ""),
+        message: String(c.topLiver.message || "")
       };
     } else {
       HERO_PICKUP = { talentId: null, image:"", label:"MONTHLY PICK UP",
@@ -132,7 +136,14 @@ async function cmsHydratePublicContent() {
     }
     return true;
   } catch (error) {
-    console.warn("CMS取得に失敗したため、HPの既存データを使います。", error);
+    // Once CMS is active, do NOT re-show pre-CMS static talents: a hidden
+    // talent could otherwise reappear during an outage. Fail closed.
+    console.warn("CMS取得失敗：公開中の掲載情報を一時的に非表示にしました。", error);
+    TALENTS = [];
+    NEWS = [];
+    EVENTS = [];
+    HERO_PICKUP = { talentId: null, image: "", label: "MONTHLY PICK UP",
+      liveUrl: "#", showProfileButton: false, showLiveButton: false };
     return false;
   } finally { clearTimeout(timeout); }
 }
