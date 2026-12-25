@@ -6042,3 +6042,6 @@ button:hover .link-symbol {
   overflow: hidden;
   border-radius: 22px;
 }
+
+.hero-pickup-message { margin: 7px 0 12px; font-size: 12px; line-height: 1.6; color: var(--sub); }
+.hero-pickup-message:empty { display: none; }
