@@ -3,5 +3,8 @@
    Changing GitHub ownership later does not change the Supabase project. */
 window.CMS_CONFIG = {
   url: "",
-  publishableKey: ""
+  publishableKey: "",
+  // For the public HP, turn this on ONLY after the initial ADMIN save succeeds.
+  // The ADMIN connection does not require this flag.
+  active: false
 };
