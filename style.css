@@ -6045,3 +6045,147 @@ button:hover .link-symbol {
 
 .hero-pickup-message { margin: 7px 0 12px; font-size: 12px; line-height: 1.6; color: var(--sub); }
 .hero-pickup-message:empty { display: none; }
+
+
+/* MONTHLY PICK UP — reserve separate rows for the portrait and the details.
+   An absolute card can cover the face as platform/name/message content grows. */
+.hero-pickup {
+  width: min(100%, 520px);
+  min-height: 0;
+  margin-inline: auto;
+  padding: 48px 18px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  isolation: isolate;
+}
+
+.hero-pickup-label {
+  top: 0;
+  left: 18px;
+  padding: 8px 13px;
+  line-height: 1.2;
+}
+
+.hero-pickup-blob {
+  top: 45px;
+  right: 0;
+  width: min(455px, 96%);
+  height: 450px;
+  pointer-events: none;
+}
+
+.hero-pickup-yellow-circle {
+  top: 14px;
+  right: 0;
+  width: 158px;
+  height: 158px;
+  pointer-events: none;
+}
+
+.hero-pickup-ring {
+  right: 28px;
+  bottom: 115px;
+  pointer-events: none;
+}
+
+.hero-pickup-image-wrap,
+#heroPickupImageWrap.cms-pickup-stage {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  width: min(100%, 370px);
+  height: auto;
+  aspect-ratio: 39 / 50;
+  flex: none;
+  border-radius: 22px;
+}
+
+.hero-pickup-image-wrap:not(.cms-pickup-stage) {
+  overflow: hidden;
+}
+
+.hero-pickup-info {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  align-self: flex-start;
+  width: min(100%, 410px);
+  min-width: 0;
+  padding: 17px 20px;
+  transform: none;
+  overflow-wrap: anywhere;
+}
+
+.hero-pickup-info h2 {
+  margin-top: 9px;
+  font-size: clamp(25px, 3vw, 33px);
+  line-height: 1.18;
+}
+
+.hero-pickup-reading {
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+.hero-pickup-message {
+  margin: 6px 0 0;
+}
+
+.hero-pickup-actions {
+  margin-top: 12px;
+}
+
+.hero-pickup-platforms {
+  gap: 5px;
+}
+
+.hero-pickup-platforms span {
+  padding: 5px 9px;
+  line-height: 1.4;
+}
+
+.pickup-star-a { top: 7px; left: 49%; }
+.pickup-star-b { right: 1px; top: 42%; }
+
+@media (max-width: 560px) {
+  .hero-pickup {
+    padding: 43px 0 6px;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .hero-pickup-label {
+    left: 0;
+  }
+
+  .hero-pickup-blob {
+    top: 52px;
+    right: 0;
+    width: min(350px, 100%);
+    height: 340px;
+  }
+
+  .hero-pickup-yellow-circle {
+    top: 25px;
+    width: 116px;
+    height: 116px;
+  }
+
+  .hero-pickup-image-wrap,
+  #heroPickupImageWrap.cms-pickup-stage {
+    width: min(100%, 340px);
+  }
+
+  .hero-pickup-info {
+    align-self: center;
+    width: min(100%, 410px);
+    padding: 16px;
+  }
+
+  .hero-pickup-info h2 {
+    font-size: 28px;
+  }
+}
