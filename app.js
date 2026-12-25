@@ -565,14 +565,14 @@ function createInterviewCard(interview) {
       ? `
         <img
           src="${visual}"
-          alt="${talent.name}"
+          alt="${cmsEscapeHtml(talent.name)}"
           loading="lazy"
         >
       `
 
       : `
         <div class="interview-placeholder">
-          ${talent.name.charAt(0)}
+          ${cmsEscapeHtml(talent.name.charAt(0))}
         </div>
       `;
 
@@ -608,7 +608,7 @@ function createInterviewCard(interview) {
       <div class="interview-body">
 
         <small>
-          ${talent.name}
+          ${cmsEscapeHtml(talent.name)}
         </small>
 
         <h3>
@@ -1361,7 +1361,7 @@ function openTalentModal(id) {
       .map(
         platform => `
           <span>
-            ${platform}
+            ${cmsEscapeHtml(platform)}
           </span>
         `
       )
@@ -1370,9 +1370,9 @@ function openTalentModal(id) {
 
 
   document.getElementById(
-    "talentModalBio"
+    "talentModalMessage"
   ).textContent =
-    talent.bio;
+    talent.shortDescription || "";
 
 
   document.getElementById(
@@ -1386,13 +1386,13 @@ function openTalentModal(id) {
       .map(
         ([name,url]) => `
           <a
-            href="${url}"
+            href="${cmsEscapeHtml(cmsSafeURL(url))}"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-symbol-link"
           >
 
-            ${name}
+            ${cmsEscapeHtml(name)}
 
             ${arrowIcon()}
 
@@ -1531,7 +1531,7 @@ function openInterviewModal(id) {
       </small>
 
       <h2>
-        ${talent.name}
+        ${cmsEscapeHtml(talent.name)}
       </h2>
 
       <p>
