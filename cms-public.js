@@ -78,7 +78,7 @@ async function cmsHydratePublicContent() {
     if (!Array.isArray(c.talents) || !Array.isArray(c.news) || !Array.isArray(c.events))
       throw new Error("CMS snapshot format invalid");
     cmsPublicBackgrounds = Array.isArray(c.backgrounds) ? c.backgrounds : [];
-    TALENTS = c.talents.map(t => {
+    TALENTS = c.talents.filter(t => t.published === true).map(t => {
       const b = t.background || {};
       const predefined = {
         sora:["#ff9700","#ffc36e"],rin:["#7a69ee","#b39bff"],
@@ -107,19 +107,19 @@ async function cmsHydratePublicContent() {
         cmsManaged: true
       };
     });
-    NEWS = c.news.map(n => ({
+    NEWS = c.news.filter(n => n.published === true).map(n => ({
       id: n.id, title: String(n.title || ""), category: String(n.category || "NEWS"),
       date: String(n.date || "").replaceAll("-", "."),
       url: cmsSafeURL(n.url), body: String(n.body || ""), image: cmsSafeImageURL(n.image)
     }));
-    EVENTS = c.events.map(e => ({
+    EVENTS = c.events.filter(e => e.published === true).map(e => ({
       id: e.id, platform: e.platform || (e.type === "office" ? "OFFICE" : ""),
       date: String(e.startDate || "").replaceAll("-", "."),
       status: String(e.status || "開催予定"),
       title: String(e.title || ""), description: String(e.description || ""),
       image: cmsSafeImageURL(e.image), url: cmsSafeURL(e.url)
     }));
-    if (c.topLiver && c.topLiver.talentId) {
+    if (c.topLiver && c.topLiver.published === true && c.topLiver.talentId) {
       HERO_PICKUP = {
         talentId: cmsLegacyOrNewId(c.topLiver.talentId),
         image: cmsSafeImageURL(c.topLiver.image),
