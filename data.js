@@ -10,7 +10,7 @@
    HERO PICKUP
 ============================================================ */
 
-const HERO_PICKUP = {
+let HERO_PICKUP = {
 
   talentId:
     3,
@@ -43,7 +43,7 @@ const HERO_PICKUP = {
    TALENTS
 ============================================================ */
 
-const TALENTS = [
+let TALENTS = [
 
   {
     id: 1,
@@ -268,7 +268,7 @@ const TALENTS = [
    NEWS
 ============================================================ */
 
-const NEWS = [
+let NEWS = [
 
   {
     id: 1,
@@ -345,7 +345,7 @@ const NEWS = [
    EVENTS
 ============================================================ */
 
-const EVENTS = [
+let EVENTS = [
 
   {
     id: 1,

@@ -10,10 +10,7 @@
 
 function getTalent(id) {
 
-  return TALENTS.find(
-    talent =>
-      talent.id === id
-  );
+  return TALENTS.find(talent => String(talent.id) === String(id));
 
 }
 
@@ -140,6 +137,8 @@ function renderHeroPickup() {
 
 
   if(!talent) {
+    const pickup = document.getElementById("heroPickup");
+    if (pickup) pickup.style.display = "none";
     return;
   }
 
@@ -197,16 +196,18 @@ function renderHeroPickup() {
   if(name) {
 
     name.textContent =
-      talent.name;
+      (talent.cmsManaged && HERO_PICKUP.displayName) ? HERO_PICKUP.displayName : talent.name;
 
   }
 
 
   if(reading) {
+    reading.textContent = talent.reading;
+  }
 
-    reading.textContent =
-      talent.reading;
-
+  const pickupMessage = document.getElementById("heroPickupMessage");
+  if (pickupMessage) {
+    pickupMessage.textContent = talent.cmsManaged ? (HERO_PICKUP.message || "") : "";
   }
 
 
@@ -218,7 +219,7 @@ function renderHeroPickup() {
         .map(
           platform => `
             <span>
-              ${platform}
+              ${cmsEscapeHtml(platform)}
             </span>
           `
         )
@@ -228,51 +229,21 @@ function renderHeroPickup() {
   }
 
 
-  const pickupImage =
-    HERO_PICKUP.image ||
-    talent.image;
-
-
-  if(imageWrap) {
-
-    if(pickupImage) {
-
-      imageWrap.innerHTML = `
-
-        <img
-          src="${pickupImage}"
-          alt="${talent.name}"
-          class="hero-pickup-image"
-        >
-
-      `;
-
+  const pickupImage = HERO_PICKUP.image || talent.image;
+  if (imageWrap) {
+    if (talent.cmsManaged) {
+      imageWrap.style.cssText = cmsBackgroundCSS(talent);
+      imageWrap.classList.add("cms-pickup-stage");
+      imageWrap.innerHTML = pickupImage
+        ? cmsImageTag(talent, pickupImage)
+        : '<div class="hero-pickup-placeholder">' + cmsEscapeHtml(talent.name.charAt(0)) + '</div>';
+    } else if (pickupImage) {
+      imageWrap.innerHTML = '<img src="' + cmsEscapeHtml(pickupImage) +
+        '" alt="' + cmsEscapeHtml(talent.name) + '" class="hero-pickup-image">';
+    } else {
+      imageWrap.innerHTML = '<div class="hero-pickup-placeholder" style="background:linear-gradient(145deg,' +
+        talent.colorA + ',' + talent.colorB + ')">' + cmsEscapeHtml(talent.name.charAt(0)) + '</div>';
     }
-
-    else {
-
-      imageWrap.innerHTML = `
-
-        <div
-          class="hero-pickup-placeholder"
-          style="
-            background:
-            linear-gradient(
-              145deg,
-              ${talent.colorA},
-              ${talent.colorB}
-            );
-          "
-        >
-
-          ${talent.name.charAt(0)}
-
-        </div>
-
-      `;
-
-    }
-
   }
 
 
@@ -343,22 +314,11 @@ function renderHeroPickup() {
 
 function createTalentCard(talent) {
 
-  const imageHTML =
-    talent.image
-
-      ? `
-        <img
-          src="${talent.image}"
-          alt="${talent.name}"
-          loading="lazy"
-        >
-      `
-
-      : `
-        <div class="talent-placeholder">
-          ${talent.name.charAt(0)}
-        </div>
-      `;
+  const imageHTML = talent.cmsManaged && talent.image
+    ? cmsImageTag(talent)
+    : talent.image
+      ? `<img src="${cmsEscapeHtml(talent.image)}" alt="${cmsEscapeHtml(talent.name)}" loading="lazy">`
+      : `<div class="talent-placeholder">${cmsEscapeHtml(talent.name.charAt(0))}</div>`;
 
 
   const platformHTML =
@@ -367,7 +327,7 @@ function createTalentCard(talent) {
       .map(
         platform => `
           <span class="talent-platform">
-            ${platform}
+            ${cmsEscapeHtml(platform)}
           </span>
         `
       )
@@ -385,19 +345,14 @@ function createTalentCard(talent) {
 
     <article
       class="talent-card"
-      data-talent-id="${talent.id}"
+      data-talent-id="${cmsEscapeHtml(talent.id)}"
     >
 
       <div
         class="talent-visual"
-        style="
-          background:
-          linear-gradient(
-            145deg,
-            ${talent.colorA},
-            ${talent.colorB}
-          );
-        "
+        style="${talent.cmsManaged
+          ? cmsBackgroundCSS(talent)
+          : `background:linear-gradient(145deg,${talent.colorA},${talent.colorB});`}"
       >
 
         ${imageHTML}
@@ -412,15 +367,15 @@ function createTalentCard(talent) {
       <div class="talent-body">
 
         <h3>
-          ${talent.name}
+          ${cmsEscapeHtml(talent.name)}
         </h3>
 
         <small>
-          ${talent.reading}
+          ${cmsEscapeHtml(talent.reading)}
         </small>
 
         <p>
-          ${talent.shortDescription}
+          ${cmsEscapeHtml(talent.shortDescription)}
         </p>
 
         <div class="talent-platform-list">
@@ -456,24 +411,24 @@ function createNewsCard(news) {
   return `
 
     <a
-      href="${news.url}"
+      href="${cmsEscapeHtml(news.url)}"
       class="news-card"
     >
 
       <div class="news-meta">
 
         <span>
-          ${news.date}
+          ${cmsEscapeHtml(news.date)}
         </span>
 
         <strong>
-          ${news.category}
+          ${cmsEscapeHtml(news.category)}
         </strong>
 
       </div>
 
       <h3>
-        ${news.title}
+        ${cmsEscapeHtml(news.title)}
       </h3>
 
       <small>
@@ -507,8 +462,8 @@ function createEventCard(event) {
         <div class="event-thumbnail">
 
           <img
-            src="${event.image}"
-            alt="${event.title}"
+            src="${cmsEscapeHtml(event.image)}"
+            alt="${cmsEscapeHtml(event.title)}"
             loading="lazy"
           >
 
@@ -544,25 +499,25 @@ function createEventCard(event) {
           <div class="event-meta">
 
             <span class="event-platform">
-              ${event.platform}
+              ${cmsEscapeHtml(event.platform)}
             </span>
 
             <span class="event-status">
-              ${event.status}
+              ${cmsEscapeHtml(event.status)}
             </span>
 
           </div>
 
           <h3>
-            ${event.title}
+            ${cmsEscapeHtml(event.title)}
           </h3>
 
           <p>
-            ${event.description}
+            ${cmsEscapeHtml(event.description)}
           </p>
 
           <a
-            href="${event.url}"
+            href="${cmsEscapeHtml(event.url)}"
             class="inline-symbol-link"
           >
             MORE
@@ -610,14 +565,14 @@ function createInterviewCard(interview) {
       ? `
         <img
           src="${visual}"
-          alt="${talent.name}"
+          alt="${cmsEscapeHtml(talent.name)}"
           loading="lazy"
         >
       `
 
       : `
         <div class="interview-placeholder">
-          ${talent.name.charAt(0)}
+          ${cmsEscapeHtml(talent.name.charAt(0))}
         </div>
       `;
 
@@ -653,7 +608,7 @@ function createInterviewCard(interview) {
       <div class="interview-body">
 
         <small>
-          ${talent.name}
+          ${cmsEscapeHtml(talent.name)}
         </small>
 
         <h3>
@@ -1312,10 +1267,7 @@ function bindTalentCards() {
         "click",
         () => {
 
-          const id =
-            Number(
-              card.dataset.talentId
-            );
+          const id = card.dataset.talentId;
 
 
           openTalentModal(
@@ -1369,27 +1321,14 @@ function openTalentModal(id) {
   }
 
 
-  visual.style.background =
-    `
-      linear-gradient(
-        145deg,
-        ${talent.colorA},
-        ${talent.colorB}
-      )
-    `;
-
-
-  initial.innerHTML =
-    talent.image
-
-      ? `
-        <img
-          src="${talent.image}"
-          alt="${talent.name}"
-        >
-      `
-
-      : talent.name.charAt(0);
+  visual.style.cssText = talent.cmsManaged
+    ? cmsBackgroundCSS(talent)
+    : `background:linear-gradient(145deg,${talent.colorA},${talent.colorB});`;
+  initial.innerHTML = talent.image
+    ? talent.cmsManaged
+      ? cmsImageTag(talent)
+      : `<img src="${cmsEscapeHtml(talent.image)}" alt="${cmsEscapeHtml(talent.name)}">`
+    : cmsEscapeHtml(talent.name.charAt(0));
 
 
   document.getElementById(
@@ -1422,7 +1361,7 @@ function openTalentModal(id) {
       .map(
         platform => `
           <span>
-            ${platform}
+            ${cmsEscapeHtml(platform)}
           </span>
         `
       )
@@ -1431,9 +1370,9 @@ function openTalentModal(id) {
 
 
   document.getElementById(
-    "talentModalBio"
+    "talentModalMessage"
   ).textContent =
-    talent.bio;
+    talent.shortDescription || "";
 
 
   document.getElementById(
@@ -1447,13 +1386,13 @@ function openTalentModal(id) {
       .map(
         ([name,url]) => `
           <a
-            href="${url}"
+            href="${cmsEscapeHtml(cmsSafeURL(url))}"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-symbol-link"
           >
 
-            ${name}
+            ${cmsEscapeHtml(name)}
 
             ${arrowIcon()}
 
@@ -1592,7 +1531,7 @@ function openInterviewModal(id) {
       </small>
 
       <h2>
-        ${talent.name}
+        ${cmsEscapeHtml(talent.name)}
       </h2>
 
       <p>
@@ -2693,7 +2632,11 @@ function setupAutoMarquees() {
    INITIALIZE
 ============================================================ */
 
-function initializeSite() {
+async function initializeSite() {
+  if (typeof cmsHydratePublicContent === "function") {
+    await cmsHydratePublicContent();
+  }
+
 
   applyConfig();
 
